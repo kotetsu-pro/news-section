@@ -1,0 +1,295 @@
+@charset "UTF-8";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: #111;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/***********************************
+news-section
+************************************/
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.news {
+  max-width: 1000px;
+  margin: 0px auto;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 50px;
+  margin-bottom: 32px;
+}
+
+.news__list {
+  margin-bottom: 42px;
+}
+
+.news__link {
+  display: grid;
+  grid-template-columns: 120px 140px 1fr;
+  align-items: center;
+  position: relative;
+  padding: 12px 20px;
+  border: 1px solid #615e5e;
+  border-radius: 4px;
+  gap: 30px;
+  margin-bottom: 16px;
+  text-align: left;
+  transition: opacity 0.3s;
+}
+
+.news__item:nth-child(even) .news__link {
+  background-color: #e4e2e2;
+}
+
+.news__link:hover {
+  opacity: 0.7;
+}
+
+.news__link::before {
+  position: absolute;
+  content: "";
+  width: 20px;
+  height: 4px;
+  background-color: #111;
+  right: 22px;
+  border-radius: 4px;
+  transition: transform 0.3s;
+}
+
+.news__link::after {
+  position: absolute;
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 4px solid #111;
+  border-bottom: none;
+  border-left: none;
+  border-radius: 2px;
+  right: 22px;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.news__link:hover::before {
+  transform: translateX(5px);
+}
+
+.news__link:hover::after {
+  transform: translateX(5px) rotate(45deg);
+}
+
+.news__date {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.news__category {
+  font-size: 23px;
+  padding: 2px 8px;
+  color: #fff;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.news__category.news__category--important {
+  background-color: #E74C3C;
+}
+
+.news__category.news__category--event {
+  background-color: #435bc9;
+}
+
+.news__category.news__category--update {
+  background-color: #25a33a;
+}
+
+.news__title {
+  font-weight: 500;
+  padding-right: 32px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news__button {
+  display: inline-block;
+  padding: 8px 58px;
+  border-radius: 40px;
+  border: 1px solid #111;
+  font-weight: 700;
+  font-size: 24px;
+  transition: color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.news__button::before {
+  position: absolute;
+  content: "";
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 100%;
+  background: #111;
+  transition: width 0.3s;
+  z-index: -1;
+}
+
+.news__button:hover::before {
+  width: 100%;
+  left: 0;
+  right: auto;
+}
+
+.news__button:hover {
+  color: #fff;
+}
+
+@media screen and (max-width: 768px) {
+  .news {
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 38px;
+    margin-bottom: 16px;
+  }
+
+  .news__list {
+    margin-bottom: 42px;
+  }
+
+  .news__link {
+    grid-template-columns: 120px  auto;
+    padding: 12px 12px;
+    border: none;
+    gap: 8px 4px;
+    background-color: #e4e2e2;
+  }
+
+  .news__link::before {
+    display: none;
+  }
+
+    .news__link::after {
+      right: 20px;
+    }
+
+
+  .news__date {
+    font-size: 18px;
+  }
+
+  .news__category {
+    font-size: 16px;
+  }
+
+
+  .news__title {
+    padding-right: 24px;
+    grid-column: 1 / -1;
+    font-size: 20px;
+  }
+
+  .news__button {
+    padding: 4px 38px;
+    border-radius: 40px;
+    font-size: 18px;
+  }
+
+  .news__button::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100%;
+    background: #111;
+    transition: width 0.3s;
+    z-index: -1;
+  }
+
+  .news__button:hover::before {
+    width: 100%;
+    left: 0;
+    right: auto;
+  }
+
+  .news__button:hover {
+    color: #fff;
+  }
+}
